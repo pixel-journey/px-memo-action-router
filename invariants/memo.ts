@@ -76,3 +76,14 @@ export function formatMemo(action: KnownAction, payload?: string | null): string
   if (out.length > MAX_MEMO_BYTES) throw new Error("memo too long");
   return out;
 }
+
+/**
+ * Which cap binds first for a known action.
+ * Room after "action:" is 256 - action.length - 1.
+ * Every current known action has room >= 64, so the payload cap binds.
+ */
+export function bindingLimit(action: KnownAction): "payload" | "memo" {
+  if (!isKnownAction(action)) throw new Error("unknown action");
+  const memoRoom = MAX_MEMO_BYTES - action.length - 1;
+  return memoRoom >= MAX_PAYLOAD_CHARS ? "payload" : "memo";
+}
