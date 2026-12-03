@@ -4,6 +4,8 @@ import {
   parseMemo,
   requireKnown,
   formatMemo,
+  bindingLimit,
+  KNOWN_ACTIONS,
   MAX_MEMO_BYTES,
   MAX_PAYLOAD_CHARS,
 } from "./memo.ts";
@@ -60,5 +62,11 @@ describe("requireKnown / formatMemo", () => {
 
   it("formatMemo refuses bad payload", () => {
     assert.throws(() => formatMemo("claim", "Bad"), /bad payload/);
+  });
+
+  it("payload cap binds before the 256 memo cap for every known action", () => {
+    for (const action of KNOWN_ACTIONS) {
+      assert.equal(bindingLimit(action), "payload");
+    }
   });
 });
