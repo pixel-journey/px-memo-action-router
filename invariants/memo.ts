@@ -108,3 +108,8 @@ export function isUnknown(parsed: ParsedMemo): boolean {
 export function isKnown(parsed: ParsedMemo): boolean {
   return !isUnknown(parsed);
 }
+
+/** True when the known action is claim. */
+export function isClaimAction(parsed: ParsedMemo): boolean {
+  return parsed.action === "claim";
+}
