@@ -98,3 +98,8 @@ export function hasPayload(parsed: ParsedMemo): boolean {
 export function isUnknown(parsed: ParsedMemo): boolean {
   return parsed.action === "unknown";
 }
+
+/** True when parseMemo classified a known action. */
+export function isKnown(parsed: ParsedMemo): boolean {
+  return !isUnknown(parsed);
+}
