@@ -87,3 +87,9 @@ export function bindingLimit(action: KnownAction): "payload" | "memo" {
   const memoRoom = MAX_MEMO_BYTES - action.length - 1;
   return memoRoom >= MAX_PAYLOAD_CHARS ? "payload" : "memo";
 }
+
+/** True when a known-action memo carries a non-null payload. */
+export function hasPayload(parsed: ParsedMemo): boolean {
+  if (parsed.action === "unknown") return false;
+  return parsed.payload != null;
+}
