@@ -94,6 +94,11 @@ export function hasPayload(parsed: ParsedMemo): boolean {
   return parsed.payload != null;
 }
 
+/** True when a known action has no payload (bare "stake" form). */
+export function isBareAction(parsed: ParsedMemo): boolean {
+  return isKnown(parsed) && !hasPayload(parsed);
+}
+
 /** True when parseMemo classified the action as unknown. */
 export function isUnknown(parsed: ParsedMemo): boolean {
   return parsed.action === "unknown";
