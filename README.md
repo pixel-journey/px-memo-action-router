@@ -2,9 +2,12 @@
 
 Educational grammar for dapp transfer memos: `action` or `action:payload`. Soft `parseMemo` vs hard `requireKnown`. Known actions include blend, stake, unstake, claim, vote. Composition desk one-shots keyed claim payloads.
 
+Chain field size is **bytes**, not JS string length. [MEMO-BYTES.md](MEMO-BYTES.md) locks UTF-8 length (max **256**), refuses private-key shaped material, and reminds that a memo is never authorization.
+
 | Doc | Role |
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Beginner → masterclass |
+| [MEMO-BYTES.md](MEMO-BYTES.md) | UTF-8 cap, secrets, `deposit` |
 | [WORKED-EXAMPLES.md](WORKED-EXAMPLES.md) | Parse / format tables |
 | [SECURITY.md](SECURITY.md) | Injection and replay |
 | [SOURCES.md](SOURCES.md) | docs.wax.io + pxmemo mirror |
