@@ -8,6 +8,9 @@
 | Bad action/payload charset | refused |
 | Unknown on hard path | `requireKnown` throws |
 | Replay claim with payload | desk one-shot set |
+| UTF-8 over 256 bytes | `fitsChainMemo` false (emoji can pass character length and still fail) |
+| Private-key shaped memo | `refusesSecretMaterial` true |
+| Memo as authorization | `memoIsNotAuthorization` is always true |
 
 ## Not closed (production)
 
@@ -18,6 +21,7 @@
 | Inline actions | **Constants only** — never the user-typed action string |
 | Bare `claim` vs keyed | Explicit product policy |
 | Symbol check | Same parser must not route treasury and user deposits without it |
+| Secret heuristic | Not a full scanner; do not put secrets in memos at all |
 
 ## Attack angles
 
@@ -25,7 +29,9 @@
 2. Treating the memo as authorization.  
 3. Bare `claim` and `claim:id` counted as the same one-shot.  
 4. Letting a DEX-style memo skip tax without a tested path.  
-5. Trusting `to` from the transfer for a destination the memo also names.
+5. Trusting `to` from the transfer for a destination the memo also names.  
+6. Shipping a character-length check only, then failing on multi-byte UTF-8.  
+7. Putting key material in a memo because "it is only a memo."
 
 ## Honesty limits
 
