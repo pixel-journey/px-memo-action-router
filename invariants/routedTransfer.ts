@@ -3,13 +3,13 @@
  * Does not broadcast. Does not check balances.
  */
 
-import { formatMemo, type KnownAction } from "./memo";
+import { formatMemo, type KnownAction } from "./memo.ts";
 import {
   fitsChainMemo,
   isAtomicMarketDepositMemo,
   refusesSecretMaterial,
-} from "./memoBytes";
-import { buildTokenTransfer, type ChainAction } from "./transferAction";
+} from "./memoBytes.ts";
+import { buildTokenTransfer, type ChainAction } from "./transferAction.ts";
 
 export function buildRoutedTransfer(input: {
   from: string;

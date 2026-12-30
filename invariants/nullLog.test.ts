@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { buildNullLogAction, nullMemoIsPublic } from "./nullLog";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { buildNullLogAction, nullMemoIsPublic } from "./nullLog.ts";
 
 describe("nullLog", () => {
   it("builds a public log and refuses secrets or empty text", () => {
@@ -7,26 +8,26 @@ describe("nullLog", () => {
       actor: "alice",
       memo: "hello room",
     });
-    expect(ok.ok).toBe(true);
+    assert.equal(ok.ok, true);
     if (ok.ok) {
-      expect(ok.actions[0].account).toBe("eosio.null");
-      expect(ok.executed).toBe(false);
+      assert.equal(ok.actions[0].account, "eosio.null");
+      assert.equal(ok.executed, false);
     }
 
-    expect(
+    assert.equal(
       buildNullLogAction({
         actor: "alice",
         memo: "",
       }).ok
-    ).toBe(false);
+    , false);
 
-    expect(
+    assert.equal(
       buildNullLogAction({
         actor: "alice",
         memo: "5KQwrPbwdL6PhXujxW37FSSQZ1JiwsST4cqQzDeyXtP79zkvFD3",
       }).ok
-    ).toBe(false);
+    , false);
 
-    expect(nullMemoIsPublic()).toBe(true);
+    assert.equal(nullMemoIsPublic(), true);
   });
 });
