@@ -7,7 +7,7 @@
  * stat table — this helper only accepts 8 decimals, which is WAX.
  */
 
-import { fitsChainMemo, refusesSecretMaterial } from "./memoBytes";
+import { fitsChainMemo, refusesSecretMaterial } from "./memoBytes.ts";
 
 const NAME = /^(?!.*\.\.)(?!\.)(?!.*\.$)[a-z1-5.]{1,12}$/;
 const QTY = /^[0-9]+\.[0-9]{8} [A-Z]{1,7}$/;
