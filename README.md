@@ -24,3 +24,30 @@ npm test
 ```
 
 MIT — Pixel Journey
+
+
+## C++ Smart Contract (`contracts/src/px_memo_router.cpp`)
+
+This repository now includes a compiling Antelope / WAX C++17 contract (`px_memo_router`) built deterministically in CI via `waxteam/cdt:v5.0.3wax02-v4.1.0`.
+
+- **Status**: Educational example — not deployed on WAX mainnet and not audited.
+
+### Actions & Invariants
+
+- `configure(token_contract, token_symbol, paused)`: Pins the accepted token contract and symbol in a singleton.
+- `on_transfer` (`[[eosio::on_notify("*::transfer")]]`):
+  1. Ignores outgoing transfers (`from == get_self()`) and unrelated recipients (`to != get_self()`).
+  2. Verifies `get_first_receiver() == cfg.token_contract` to block fake-token spoofing.
+  3. Parses `<action>` or `<action>:<payload>` strictly (rejects empty memos, >256 bytes, NUL bytes, unknown actions, and out-of-charset payloads).
+  4. Enforces one-shot anti-replay on `claim:<key>` via a `checksum256` secondary index (`byhash`).
+- `clearroute(id)`: Reclaims RAM after a routed record is processed.
+
+### Common Misconceptions
+
+- **"A memo proves who authorized a secondary action."** False. A memo is untrusted user input attached to a transfer from `from`; never parse account names out of a memo as authorization without checking `from` or `require_auth`.
+- **"Checking `quantity.symbol` prevents fake tokens."** False. Anyone can deploy a custom token contract with the same symbol `WAX` or `PXJ`. Always check `get_first_receiver() == expected_token_contract`.
+
+### Read More
+
+- [WAX Developer Docs — Smart Contracts](https://docs.wax.io/build/dapp-development/smart-contract-quickstart/)
+- [Antelope Notification Handlers (`on_notify`)](https://docs.antelope.io/)
