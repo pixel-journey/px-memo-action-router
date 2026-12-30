@@ -2,6 +2,8 @@
 
 Educational grammar for dapp transfer memos: `action` or `action:payload`. Soft `parseMemo` vs hard `requireKnown`. Known actions include blend, stake, unstake, claim, vote. Composition desk one-shots keyed claim payloads.
 
+`64` emoji are `128` JavaScript characters and exactly `256` bytes, so they fit. `65` are `260` bytes and do not. `129` letters of `é` are only `129` characters and still `258` bytes. [SIXTY-FOUR.md](SIXTY-FOUR.md).
+
 Chain field size is **bytes**, not JS string length. [MEMO-BYTES.md](MEMO-BYTES.md) locks UTF-8 length (max **256**), refuses private-key shaped material, and reminds that a memo is never authorization.
 
 The wallet payload is `buildTokenTransfer` in [TRANSFER.md](TRANSFER.md): `eosio.token::transfer`, 8-decimal quantity, no self-send. Routed grammar + AtomicMarket **`deposit`**: [ROUTED-TRANSFER.md](ROUTED-TRANSFER.md). Public message **without** moving tokens: [NULL-LOG.md](NULL-LOG.md) (`eosio.null` log shape — verify ABI). This repo still does not broadcast.
